@@ -150,7 +150,7 @@ When an employee leaves the organization:
 6. Audit evidence is retained.
 
 
-[NexoCorp IAM Lifecycle]
+[NexoCorp RBAC_Matrix]
 
 <img width="1183" height="813" alt="Identity Lifecycle" src="https://github.com/user-attachments/assets/b158c932-94ff-43c5-b7f4-663dc55c50d4" />
 
@@ -177,6 +177,12 @@ Examples include:
 - Review administrative permissions periodically.
 - Revoke unnecessary privileges.
 
+
+[NexoCorp Privileged_Access]
+
+
+<img width="915" height="499" alt="Privileged_Access-Access Request" src="https://github.com/user-attachments/assets/d5c94ddd-9672-4c66-af37-0a58fe1049b9" />
+
 ---
 
 ## 8. Access Request Governance
@@ -195,6 +201,12 @@ Access requests must include:
 - Verification evidence
 
 Requests must be evaluated against least-privilege and business-necessity requirements.
+
+
+[NexoCorp Access_Request]
+
+
+<img width="202" height="403" alt="Access_Request" src="https://github.com/user-attachments/assets/819b7869-7973-4378-ab9d-02e8efdf4d7e" />
 
 ---
 
@@ -229,6 +241,11 @@ Employees may access information outside their responsibilities.
 
 Mitigation:
 Require resource-owner approval and restrict access scope.
+
+[NexoCorp Security_Findings]
+
+<img width="458" height="397" alt="Security_Findings" src="https://github.com/user-attachments/assets/0122d1bf-9f48-47fb-97ae-e5deb074e60e" />
+
 
 ---
 
