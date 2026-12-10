@@ -106,7 +106,8 @@ Access is assigned based on business responsibilities.
 - Role-Based Authorization
 
 
-https://docs.google.com/spreadsheets/d/12lD_-1Kq6MWRl1tWyIabLeM-LqePWlcwpv3XT-jw948/edit?gid=0#gid=0
+[NexoCorp_IAM_Access_Matrix.xlsx](https://github.com/user-attachments/files/36137599/NexoCorp_IAM_Access_Matrix.xlsx)
+
 
 
 ---
