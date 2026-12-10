@@ -105,6 +105,10 @@ Access is assigned based on business responsibilities.
 - Separation of Duties
 - Role-Based Authorization
 
+
+https://docs.google.com/spreadsheets/d/12lD_-1Kq6MWRl1tWyIabLeM-LqePWlcwpv3XT-jw948/edit?gid=0#gid=0
+
+
 ---
 
 ## 6. Identity Lifecycle Management
