@@ -71,6 +71,7 @@ The organization consists of four departments.
 The organizational structure defines reporting relationships.
 
 System permissions are managed separately through role-based access policies.
+![NexoCorp IAM Architecture](images/<img width="1183" height="813" alt="Identity Lifecycle" src="https://github.com/user-attachments/assets/8f12dc2f-66d9-46a1-a8ca-ea4e59ecdc89" />)
 
 ---
 
