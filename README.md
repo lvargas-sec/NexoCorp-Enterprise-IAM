@@ -78,7 +78,8 @@ System permissions are managed separately through role-based access policies.
 [NexoCorp IAM Architecture]
 
 
-<img width="1183" height="813" alt="Identity Lifecycle" src="https://github.com/user-attachments/assets/8f12dc2f-66d9-46a1-a8ca-ea4e59ecdc89" />
+<img width="1082" height="642" alt="NexoCorp Technologies" src="https://github.com/user-attachments/assets/86e6374a-6baf-4f01-bec1-d6fc1d6aac58" />
+
 
 ---
 
@@ -145,6 +146,11 @@ When an employee leaves the organization:
 4. Application entitlements are removed.
 5. Access revocation is verified.
 6. Audit evidence is retained.
+
+
+[NexoCorp IAM Lifecycle]
+
+<img width="1183" height="813" alt="Identity Lifecycle" src="https://github.com/user-attachments/assets/b158c932-94ff-43c5-b7f4-663dc55c50d4" />
 
 ---
 
