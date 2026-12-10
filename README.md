@@ -105,10 +105,7 @@ Access is assigned based on business responsibilities.
 - Separation of Duties
 - Role-Based Authorization
 
-
-[NexoCorp_IAM_Access_Matrix.xlsx](https://github.com/user-attachments/files/36137599/NexoCorp_IAM_Access_Matrix.xlsx)
-
-
+<img width="1529" height="608" alt="RBAC_Matrix" src="https://github.com/user-attachments/assets/87c5f5f6-c454-48b4-967c-9b47b4df97e7" />
 
 ---
 
