@@ -1,4 +1,4 @@
-# LAB 01 — Entra Tenant and Conditional Access (MFA)
+# LAB 01.1 — Entra Tenant and Conditional Access (MFA)
 
 > NexoCorp Enterprise IAM Architecture — hands-on implementation, Week 1
 > Date: 2026-12-11
