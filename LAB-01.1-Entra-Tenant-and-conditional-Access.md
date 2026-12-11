@@ -1,4 +1,4 @@
-# LAB 01.1 — Entra Tenant and Conditional Access (MFA)
+# LAB 01 — Entra Tenant and Conditional Access (MFA)
 
 > NexoCorp Enterprise IAM Architecture — hands-on implementation, Week 1
 > Date: 2026-12-11
@@ -89,9 +89,43 @@ Evidence: successful Test User sign-in to myaccount.microsoft.com after MFA appr
 - **P2 includes P1.** When P1 is not offered as a trial, P2 unlocks the same Conditional Access features.
 - **Keep a cloud-only Global Admin.** An external/Microsoft-account admin cannot do everything in the portal; a cloud-only admin can, and it is the break-glass account if the primary admin is locked out.
 
-## 7. Next steps
+## 7. Extension — group-based enforcement
 
-- Move the policy assignment from a single user to a group (e.g. `LAB-Test-Users`) and add a second test user to prove group-based enforcement.
+Completed 2026-12-11, same day as the main lab.
+
+### 7.1 Group
+
+| Field | Value |
+| --- | --- |
+| Group name | `LAB-Test-Users` |
+| Group type | Security |
+| Membership type | Assigned |
+| Description | Test users for Conditional Access labs |
+| Owner | Lab Admin |
+| Members | Test User, Finance User |
+
+### 7.2 Policy change
+
+Changed `LAB-CA-01-Require-MFA-TestUser` from **1 user** (Test User, individually) to **1 group** (`LAB-Test-Users`). State remained **On**; target resources, Grant (Require MFA), and Session were unchanged. Policy update confirmed in Conditional Access → Policies (Modified 12/11/26, 2:53:21 PM).
+
+### 7.3 Second test user
+
+| User | UPN | Role | License | Usage location |
+| --- | --- | --- | --- | --- |
+| Finance User | `finance.user@soulbthotmail.onmicrosoft.com` | User (standard, no admin role) | Entra ID P2 | Mexico |
+
+Finance User was added to `LAB-Test-Users` after creation.
+
+### 7.4 Test result
+
+| # | Test | Expected | Result |
+| --- | --- | --- | --- |
+| 4 | First sign-in as Finance User to office.com / myaccount.microsoft.com | MFA setup is forced, because Finance User is in the group | ✅ Passed — MFA setup required, sign-in successful after setup |
+
+**Conclusion:** the policy now applies to the whole group automatically. Adding a new member to `LAB-Test-Users` enforces MFA on that user without editing the policy again — this is the enterprise pattern, instead of naming users one by one in a policy.
+
+## 8. Next steps
+
 - Use the **What if** tool in Conditional Access to simulate the policy before creating the next one.
-- Check the **Sign-in logs → Conditional Access** tab for the Test User sign-in and record the policy evaluation as audit evidence.
+- Check the **Sign-in logs → Conditional Access** tab for the Test User and Finance User sign-ins and record the policy evaluation as audit evidence.
 - Next lab in the roadmap: LAB 02 — Build an Active Directory domain (see README §13).
