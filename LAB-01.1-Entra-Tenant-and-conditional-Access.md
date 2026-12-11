@@ -1,4 +1,4 @@
-# LAB 01.1 — Entra Tenant and Conditional Access (MFA)
+# LAB 01 — Entra Tenant and Conditional Access (MFA)
 
 > NexoCorp Enterprise IAM Architecture — hands-on implementation, Week 1
 > Date: 2026-12-11
@@ -124,8 +124,45 @@ Finance User was added to `LAB-Test-Users` after creation.
 
 **Conclusion:** the policy now applies to the whole group automatically. Adding a new member to `LAB-Test-Users` enforces MFA on that user without editing the policy again — this is the enterprise pattern, instead of naming users one by one in a policy.
 
-## 8. Next steps
+## 8. Extensions 2–4 — negative test, logs / What-If, department groups
 
-- Use the **What if** tool in Conditional Access to simulate the policy before creating the next one.
-- Check the **Sign-in logs → Conditional Access** tab for the Test User and Finance User sign-ins and record the policy evaluation as audit evidence.
+Completed 2026-12-11, after the group extension in §7.
+
+### 8.1 Negative test — removing a user from the group
+
+- Removed Finance User from `LAB-Test-Users` ("Member successfully removed").
+- Signed in as Finance User with password only: **no MFA was requested**, sign-in succeeded.
+- Finance User had forgotten the password during this test; self-service reset failed ("You can't reset your own password because password reset isn't properly set up for your organization"), so Lab Admin reset it via Users → Active users → Finance User → Reset password.
+- Re-added Finance User to `LAB-Test-Users` (group back to 2 members: Test User + Finance User).
+- **Conclusion:** the policy is scoped to the group, not the user. Out of the group = no MFA; in the group = MFA required.
+
+### 8.2 Sign-in logs + What-If
+
+Sign-in logs (Last 24 hours, User contains Finance, OfficeHome / My Profile) show the contrast clearly:
+
+| Conditional Access | Authentication | Meaning |
+| --- | --- | --- |
+| Not Applied | Single-factor | Finance User out of the group (negative test) — password alone was enough |
+| Success | Multifactor | Finance User in the group — policy applied, MFA required and satisfied |
+
+Other log rows: Interrupted (50055) and Failure (50126) entries also appear for Finance User; they are failed/interrupted attempts, not policy failures.
+
+What-If simulation (Finance User, Cloud apps → Office 365 Exchange Online, Device platform Windows, Client app Browser): **Evaluation result — 1 policy found, Policies that will apply: LAB-CA-01-Require-MFA-TestUser, Grant: Require multifactor authentication, State: On.** Note: the tool warns "Classic policies are not evaluated by this tool", but it still listed LAB-CA-01 as applying.
+
+### 8.3 NexoCorp department groups
+
+Created in Entra to match the README §4 organizational structure (all Security, Assigned, owner Lab Admin):
+
+| Group | Description |
+| --- | --- |
+| `NexoCorp-IT` | Information Technology department — NexoCorp |
+| `NexoCorp-HR` | Human Resources department — NexoCorp |
+| `NexoCorp-Finance` | Finance department — NexoCorp |
+| `NexoCorp-Operations` | Operations department — NexoCorp |
+
+Members: Finance User was added to `NexoCorp-Finance` (1 member). The other three groups were created empty, ready for LAB 02 (Active Directory) users.
+
+## 9. Next steps
+
 - Next lab in the roadmap: LAB 02 — Build an Active Directory domain (see README §13).
+- In LAB 02, map the NexoCorp department groups to AD organizational units and users.
